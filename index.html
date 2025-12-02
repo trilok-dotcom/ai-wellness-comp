@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - AI Wellness Companion for Students</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="ball-1"></div>
+        <div class="ball-2"></div>
+        <div class="ball-3"></div>
+    </div>
+
+    <!-- Login Section -->
+    <section id="login-section" class="container">
+        <div class="login-container">
+            <div class="login-info">
+                <h1>Welcome to AURA</h1>
+                <h2>Your AI Wellness Companion</h2>
+                <p>Students today face numerous challenges including stress, irregular sleep patterns, and poor routines. AURA helps you track and improve your well-being through personalized guidance and support.</p>
+                <ul>
+                    <li>📊 Monitor your health metrics</li>
+                    <li>💤 Improve sleep quality</li>
+                    <li>💧 Stay hydrated</li>
+                    <li>😊 Track your mood</li>
+                    <li>🏃 Stay active</li>
+                </ul>
+            </div>
+            <div class="login-form">
+                <div class="form-container">
+                    <h2>Create an Account</h2>
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password (min 6 characters)</label>
+                            <input type="password" id="password" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                        <div class="divider">or</div>
+                        <button type="button" id="google-signup" class="btn btn-google">
+                            <img src="https://www.google.com/favicon.ico" alt="Google" class="google-icon">
+                            Continue with Google
+                        </button>
+                    </form>
+                    <p class="auth-toggle">Already have an account? <a href="#" id="show-login">Log in here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (initially hidden) -->
+    <div id="dashboard" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-circle">A</div>
+                <div>
+                    <h1>AURA</h1>
+                    <p>AI Wellness Companion for Students</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="wellness-score">
+                    <span>Wellness Score:</span>
+                    <span id="wellness-score">75</span>
+                </div>
+                <button id="logout-btn" class="btn btn-outline">Logout</button>
+            </div>
+        </header>
+
+        <main class="dashboard-container">
+            <!-- Aura Coach Card -->
+            <div class="card aura-coach">
+                <h2>Hi, I'm Aura 👋</h2>
+                <p>I'm here to help you maintain a healthy balance between your studies and well-being. Let's work together to build better habits!</p>
+                <div class="button-group">
+                    <button id="start-coach" class="btn btn-primary">Start Aura Coach</button>
+                    <button id="stop-coach" class="btn btn-secondary" disabled>Stop Coach</button>
+                    <button id="mute-voice" class="btn btn-outline">Mute Voice</button>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <!-- Sleep Card -->
+                <div class="card">
+                    <h3>Sleep (hours)</h3>
+                    <div class="metric-value" id="sleep-value">7.5</div>
+                    <div class="metric-input">
+                        <input type="number" id="sleep-input" min="0" max="14" step="0.5" value="7.5">
+                        <button id="save-sleep" class="btn btn-small">Save</button>
+                    </div>
+                </div>
+
+                <!-- Water Card -->
+                <div class="card">
+                    <h3>Water Intake</h3>
+                    <div class="metric-value" id="water-value">0</div>
+                    <div class="button-group">
+                        <button id="add-water" class="btn btn-small">+1 Glass</button>
+                        <button id="reset-water" class="btn btn-small btn-outline">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Mood Card -->
+                <div class="card">
+                    <h3>Mood</h3>
+                    <div class="mood-display" id="current-mood">Neutral 🙂</div>
+                    <select id="mood-select" class="form-select">
+                        <option value="happy">Happy 😄</option>
+                        <option value="neutral" selected>Neutral 🙂</option>
+                        <option value="tired">Tired 😴</option>
+                        <option value="stressed">Stressed 😣</option>
+                        <option value="sad">Sad 😢</option>
+                    </select>
+                    <textarea id="mood-notes" placeholder="Tell Aura about your day..."></textarea>
+                    <button id="update-mood" class="btn btn-small">Update Mood</button>
+                </div>
+
+                <!-- Steps Card -->
+                <div class="card">
+                    <h3>Steps / Movement</h3>
+                    <div class="metric-value" id="steps-value">0</div>
+                    <div class="metric-input">
+                        <input type="number" id="steps-input" min="0" value="0">
+                        <button id="save-steps" class="btn btn-small">Save</button>
+                    </div>
+                </div>
+
+                <!-- Routine Card -->
+                <div class="card">
+                    <h3>Routine</h3>
+                    <div class="form-group">
+                        <label>Wake Time</label>
+                        <input type="time" id="wake-time" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Sleep Time</label>
+                        <input type="time" id="sleep-time" class="form-control">
+                    </div>
+                    <button id="save-routine" class="btn btn-small">Save Routine</button>
+                </div>
+
+                <!-- Logic & Insights Card -->
+                <div class="card insights-card">
+                    <h3>Logic & Insights</h3>
+                    <div id="insights-text" class="insights-text">
+                        Share your mood and daily activities to get personalized insights from Aura.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat and Map Section -->
+            <div class="bottom-section">
+                <!-- Chat with Aura -->
+                <div class="card chat-card">
+                    <h3>Chat with Aura</h3>
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message aura">
+                            <div class="message-content">
+                                Hi there! I'm Aura, your wellness companion. How can I help you today?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="user-message" placeholder="Type your message...">
+                        <button id="send-message" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+
+                <!-- Campus Support Map -->
+                <div class="card map-card">
+                    <h3>Campus Support Map</h3>
+                    <div class="map-container">
+                        <div class="map-grid">
+                            <button class="map-location" data-location="hostel">🏠 Hostel</button>
+                            <button class="map-location" data-location="library">📚 Library</button>
+                            <button class="map-location" data-location="counseling">💬 Counseling Center</button>
+                            <button class="map-location" data-location="sports">⚽ Sports Complex</button>
+                            <button class="map-location" data-location="medical">🏥 Medical Center</button>
+                            <button class="map-location" data-location="cafeteria">🍽️ Cafeteria</button>
+                        </div>
+                        <div id="location-info" class="location-info">
+                            Click on a location to see how it can support your well-being.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card log-card">
+                <div class="log-header">
+                    <h3>Activity & Alert Log</h3>
+                    <div class="log-actions">
+                        <button id="clear-log" class="btn btn-small btn-outline">Clear Log</button>
+                        <button id="export-log" class="btn btn-small">Export Data</button>
+                    </div>
+                </div>
+                <div id="activity-log" class="activity-log">
+                    <div class="log-entry">[<span class="log-time">10:00</span>] Aura is ready. Log in to begin.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <!-- Firebase Authentication -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <!-- Cloud Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <!-- Your app's JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
